@@ -19,8 +19,16 @@ def load_screens():
     global screens
 
     if os.path.exists("screens.json"):
-        with open("screens.json", "r") as file:
-            screens = json.load(file)
+        try:
+            with open("screens.json", "r") as file:
+                screens = json.load(file)
+
+        except (json.JSONDecodeError, OSError):
+            messagebox.showerror(
+                "Projector",
+                "Could not load screens.json"
+            )
+            screens = []
 
 # Save screens
 def save_screens():
